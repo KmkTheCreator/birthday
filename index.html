@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ameen's Birthday</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #08090d;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Background */
+
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, #20265a55, transparent 40%),
+        radial-gradient(circle at 80% 80%, #5a204455, transparent 40%);
+    z-index: -1;
+}
+
+.grid {
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(#ffffff05 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff05 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+/* Card */
+
+.card {
+    width: 90%;
+    max-width: 520px;
+    padding: 45px;
+    border-radius: 24px;
+    background: rgba(20, 21, 30, 0.8);
+    border: 1px solid #ffffff12;
+    box-shadow: 0 25px 100px #00000070;
+    backdrop-filter: blur(20px);
+    animation: fadeIn 1s ease;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.badge {
+    padding: 8px 13px;
+    background: #ffffff08;
+    border: 1px solid #ffffff12;
+    border-radius: 30px;
+    color: #aaa;
+    font-size: 12px;
+}
+
+.status {
+    color: #8b8b9b;
+    font-size: 12px;
+}
+
+.status::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: #7cdb9b;
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+h1 {
+    font-size: clamp(35px, 8vw, 55px);
+    letter-spacing: -3px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+h1 span {
+    background: linear-gradient(90deg, #8e9cff, #c5a5ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.message {
+    color: #a4a4b3;
+    line-height: 1.9;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+.divider {
+    height: 1px;
+    background: #ffffff10;
+    margin: 25px 0;
+}
+
+/* Rickroll */
+
+.rickroll {
+    display: inline-block;
+    color: #b3a3ff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.rickroll:hover {
+    color: white;
+    transform: translateX(4px);
+}
+
+/* Button */
+
+.button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #eeeeff;
+    color: #101018;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: #c9c9ff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 25px #9999ff22;
+}
+
+.footer {
+    margin-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    color: #555565;
+    font-size: 11px;
+}
+
+/* Confetti */
+
+.confetti {
+    position: fixed;
+    width: 7px;
+    height: 7px;
+    top: -10px;
+    pointer-events: none;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="grid"></div>
+
+<div class="card">
+
+    <div class="top">
+        <div class="badge">BIRTHDAY MESSAGE</div>
+        <div class="status">for Ameen</div>
+    </div>
+
+    <h1>Happy Birthday,<br><span>Ameen.</span></h1>
+
+    <p class="message">
+        happy birthday bro, ik its too late but just remembered it,
+        hope u have a Great day yk
+        <br><br>
+        honestly that's pretty much it.
+    </p>
+
+    <div class="divider"></div>
+
+    <a class="rickroll"
+       href="https://youtu.be/dQw4w9WgXcQ?si=O5U5DgGMysy3m3tX"
+       target="_blank">
+       (dw theres no rickroll here) ↗
+    </a>
+
+    <br><br>
+
+    <button class="button" onclick="celebrate()">
+        Click for absolutely no reason
+    </button>
+
+    <div class="footer">
+        <span>made for Ameen</span>
+        <span>better late than never.</span>
+    </div>
+
+</div>
+
+<script>
+function celebrate() {
+    const colors = ["#9b9dff", "#c5a5ff", "#ffffff", "#727cff"];
+
+    for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement("div");
+        confetti.className = "confetti";
+
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        confetti.style.animationDuration =
+            (Math.random() * 2 + 2) + "s";
+
+        confetti.style.borderRadius =
+            Math.random() > 0.5 ? "50%" : "2px";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 4000);
+    }
+
+    const button = document.querySelector(".button");
+    button.textContent = "okay that was something";
+}
+</script>
+
+</body>
+</html>
